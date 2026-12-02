@@ -183,7 +183,7 @@ export const PROJECTS: {
 		title: 'London Tube Explained',
 		status: 'Live',
 		blurb: 'An interactive map of the Underground that tells you where all 270 station names come from, and flies a little train between them along the fastest route. I got this idea from a viral trend where people made fun of Tube station names.',
-		url: 'https://london-tube-explained.vercel.app/',
+		url: 'https://london-tube-explained.nachois.me/',
 		art: 'tube',
 		accent: 'coral',
 		tags: ['data viz', 'maps', 'history'],
