@@ -9,7 +9,7 @@ type Entry = {
 	title: string;
 	meta: string;
 	accent: Accent;
-	summary: string;
+	summary?: string;
 	highlights: string[];
 	stack: string[];
 };
@@ -97,7 +97,7 @@ const entries: Entry[] = [
 							<h3 id={`dossier-title-${e.id}`} tabindex="-1">
 								{e.tab} <span>· {e.title}</span>
 							</h3>
-							<p class="paper-summary">{e.summary}</p>
+							{e.summary && <p class="paper-summary">{e.summary}</p>}
 							<ul class="paper-list">
 								{e.highlights.map((h) => (
 									<li>{h}</li>

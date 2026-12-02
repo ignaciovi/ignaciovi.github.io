@@ -3,7 +3,7 @@
 // Playful accent palette (defined as --c-<name> in global.css).
 export type Accent = 'coral' | 'blue' | 'green' | 'yellow' | 'teal' | 'grey' | 'purple';
 
-// Hero: "Hey, I'm Ignacio and I …". The first one shows on load; clicks pick another at random.
+// Hero: "Hey, I'm Nacho (Ignacio) and I …". The first one shows on load; clicks pick another at random.
 export const HERO_PHRASES = [
 	'do data',
 	'build data architectures on AWS with Terraform',
@@ -33,7 +33,7 @@ export type Experience = {
 	startDate: string; // ISO, used by the machine-readable CV
 	endDate?: string; // omit = current role
 	accent: Accent;
-	summary: string;
+	summary?: string; // optional intro line, only where the CV has one
 	highlights: string[];
 	stack: string[];
 };
@@ -42,77 +42,86 @@ export const EXPERIENCE: Experience[] = [
 	{
 		id: 'natwest',
 		company: 'NatWest',
-		role: 'Senior Data Engineer (contract)',
+		role: 'Senior Data Engineer Contractor',
 		place: 'London, UK',
-		dates: 'Oct 2025 – now',
+		dates: 'Oct 2025 – Present',
 		startDate: '2025-10',
 		accent: 'coral',
-		summary: 'Shipping data products to the bank’s enterprise data marketplace, in a heavily regulated environment.',
 		highlights: [
-			'Delivered data products to the enterprise data marketplace, giving self-service access across the bank while meeting internal governance standards. Prioritised requirements by business impact.',
-			'Matured the data architecture and data quality practices, championing more efficient tooling like dbt to bring the platform in line with industry best practice.',
-			'Investigated and documented legacy processes and undocumented business assumptions, creating a clear knowledge base for governance and onboarding.',
-			'Drove adoption of AI-assisted development, coaching colleagues on using it well and freeing up time for architecture and legacy discovery.',
+			"Delivered data products to NatWest's enterprise data marketplace, enabling self-service access across the bank while ensuring compliance with internal data governance standards. Prioritised requirements based on business impact",
+			'Matured the data architecture and strengthened data quality practices, including championing more efficient tooling like DBT to align with industry best practices using Airflow, Snowflake, AWS, and Terraform in a regulated banking environment',
+			'Investigated and documented legacy data processes and undocumented business assumptions, creating a clearer knowledge base for governance and onboarding',
+			'Drove adoption of AI-assisted development across the team, coaching colleagues on effective use while applying it strategically to accelerate delivery and free up time for architecture and legacy process discovery',
 		],
 		stack: ['dbt', 'Snowflake', 'Airflow', 'AWS', 'Terraform'],
 	},
 	{
 		id: 'hippo',
 		company: 'Hippo',
-		role: 'Senior Data Engineer (consultant)',
+		role: 'Senior Data Engineer Consultant',
 		place: 'Glasgow, UK',
 		dates: 'Feb 2024 – Sep 2025',
 		startDate: '2024-02',
 		endDate: '2025-09',
 		accent: 'blue',
-		summary: '~500 dbt models, 1M+ members, 300k queries a day: an event-driven platform I helped design, improve and run.',
+		summary:
+			'~500 DBT data models, +1M members, 300k daily queries. That’s the scale of a client’s event-driven architecture I helped design, improve and maintain using Snowflake, AWS, Terraform, DBT, Airflow and dltHub (dlt)',
 		highlights: [
-			'Designed and built a secure data exchange hub for ingesting and exporting data across 40+ partner companies, creating one unified, enriched customer view.',
-			'Cut SQL query runtimes from hours to minutes by optimising ETL pipelines.',
-			'Started from the business use case before building any pipeline.',
-			'Made data quality a priority with dbt tests, Monte Carlo monitoring and clear documentation.',
-			'Applied Kimball dimensional modelling to define business entities and processes.',
-			'Mentored teams on best practice and kept an eye on technical debt.',
+			'Designed and built a scalable and secure data exchange hub enabling ingestion and export of data across 40+ partner companies to create a unified, enriched customer view',
+			'Analytically driven: focus on understanding business use cases before building data pipelines',
+			'Reduced SQL query runtimes from hours to minutes by optimizing ETL pipelines. Proactively mentored teams on best practices and monitored technical debt',
+			'Prioritized data quality by implementing DBT tests, MonteCarlo monitoring and clear documentation.',
+			'Applied Kimball’s dimensional modeling to clearly define business entities and processes',
 		],
 		stack: ['dbt', 'Snowflake', 'Airflow', 'dlt', 'AWS', 'Terraform', 'Monte Carlo'],
 	},
 	{
 		id: 'phlo-data',
 		company: 'Phlo',
-		role: 'Data Engineer & Data Scientist',
+		role: 'Data Engineer and Data Scientist',
 		place: 'Glasgow, UK',
-		dates: 'Jun 2021 – Feb 2024',
+		dates: 'June 2021 – Feb 2024',
 		startDate: '2021-06',
 		endDate: '2024-02',
 		accent: 'green',
-		summary: 'The only data person at a fast-growing online pharmacy. I built the whole data stack, then used it with every team.',
+		summary:
+			'Sole data person at the startup. Built the Data Architecture of the company from scratch using Modern Data Stack tools (GCP BigQuery, DBT, Airflow, Docker and Airbyte).',
 		highlights: [
-			'Built the company’s data architecture from scratch with BigQuery, dbt, Airflow, Docker and Airbyte.',
-			'Customer service: LTV/RFM prioritisation and churn prediction took churn from 10% to an industry-leading 4%.',
-			'Marketing: customer segmentation and campaign design cut acquisition cost by 60%.',
-			'Product: introduced A/B testing and KPI monitoring, reducing registration drop-off by 20%.',
-			'Pharmacy: time-series demand forecasting reduced stock shortages by 10%; Metabase dashboards exposed workflow bottlenecks.',
-			'Finance: automated monthly reporting in Python and surfaced areas of negative profitability.',
-			'Data quality through Great Expectations tests, documentation and lightweight governance; cost-optimised SQL with partitions, clustering and incremental models.',
+			'Ensured data quality: Drawing from my Software Engineering background, I created unit and integration testing with Great Expectations, documentation, and flexible but rigurous governance rules',
+			'Continuously monitored and optimised ELT SQL queries for cost reduction by using partitions, clusters, CTEs and incremental appending. Worked on system’s observability, scalability and reliability',
+			'Marketing Optimization: Collaborated closely with the Marketing team to identify customer segments and design effective acquisition campaigns, reducing cost of acquisition by a 60%',
+			'Pharmacy Efficiency: Enabled the Pharmacy team to anticipate medication demand accurately, using machine learning algorithms (time series), minimizing stock shortages by 10%. Additionally, identified workflow bottlenecks by creating intuitive dashboards (Metabase) for performance monitoring',
+			'Product Enhancement: Introduced A/B testing methodologies, hypothesis testing and KPI monitoring for the Product team, decreasing drop-off rates within the registration funnel by a 20%. Helped identify the most impactful product improvements needed using data to support decisions',
+			'Financial Streamlining: Automated reporting processes using Python for the Finance team, resulting in significant time savings on a monthly basis. Helped identify areas of negative profitability',
+			'Customer Service Optimization: Collaborated with the Customer Service team to implement customer prioritization strategies leveraging LTV & RFM metrics, enhancing service efficiency and customer satisfaction. Implemented churn prediction models to proactively contact valuable customers. Actionable analysis lead to a reduction of churn from 10% to an industry-leading 4%',
 		],
 		stack: ['BigQuery', 'dbt', 'Airflow', 'Airbyte', 'Docker', 'Python', 'Metabase', 'Great Expectations'],
 	},
 	{
 		id: 'phlo-dev',
 		company: 'Phlo',
-		role: 'Full-stack Developer',
+		role: 'Full-stack developer',
 		place: 'Glasgow, UK',
-		dates: 'Jul 2020 – Jun 2021',
+		dates: 'July 2020 – June 2021',
 		startDate: '2020-07',
 		endDate: '2021-06',
 		accent: 'teal',
-		summary: 'Built product with designers and product owners. It’s where I picked up the testing habits I now bring to data.',
 		highlights: [
-			'Delivered product features with product owners and designers using Agile.',
-			'Learned industry-standard testing and software practices (unit testing, Jest, React, CSS).',
-			'Trained new joiners.',
+			'Worked closely with product owners and designers to deliver products using Agile methodology. Trained new joiners. Learned industry-standard testing and software development practices (unit testing, Jest, React, CSS) that I apply in Data Engineering and Data Science',
 		],
-		stack: ['React', 'Jest', 'TypeScript', 'CSS'],
+		stack: ['React', 'Jest', 'CSS'],
+	},
+	{
+		id: 'scottishpower',
+		company: 'ScottishPower',
+		role: 'Front-End developer',
+		place: 'Glasgow, UK',
+		dates: 'Jan 2019 – July 2020',
+		startDate: '2019-01',
+		endDate: '2020-07',
+		accent: 'purple',
+		highlights: ['Developed React software products. Conducted task automation workshops using Python'],
+		stack: ['React', 'Python'],
 	},
 ];
 
@@ -148,7 +157,7 @@ export const SKILLS = [
 
 // ---------- Projects ----------
 export type Status = 'Live' | 'Building' | 'Idea';
-export type ProjectArt = 'tube' | 'river' | 'tracker' | 'enricher' | 'genre' | 'geo' | 'newsletter' | 'songbinator';
+export type ProjectArt = 'tube' | 'river' | 'tracker' | 'enricher' | 'genre' | 'geo' | 'newsletter' | 'songbinator' | 'gta';
 
 export const PROJECTS: {
 	title: string;
@@ -161,6 +170,15 @@ export const PROJECTS: {
 	accent: Accent;
 	tags: string[];
 }[] = [
+	{
+		title: 'The GTA VI Effect',
+		status: 'Live',
+		blurb: 'Does the GTA VI launch change the world? A live tracker that checks my predictions about the "GTA flu" against real data: GitHub pull requests, Twitch and YouTube attention, Steam players and Take-Two\u2019s share price, all compared with normal pre-launch days.',
+		url: 'https://nachois.me/gta6-effect/',
+		art: 'gta',
+		accent: 'yellow',
+		tags: ['data viz', 'live data', 'gaming'],
+	},
 	{
 		title: 'London Tube Explained',
 		status: 'Live',
