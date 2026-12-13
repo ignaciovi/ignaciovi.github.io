@@ -9,7 +9,7 @@ import NotesBin from '../components/NotesBin.astro';
 import { SITE } from '../site';
 import { PROJECTS } from '../data';
 
-const statusClass = { Live: 'live', Building: 'building', Idea: 'idea' } as const;
+const statusClass = { Live: 'live', Building: 'building', Idea: 'idea', Private: 'private', Inactive: 'inactive' } as const;
 ---
 
 <Base>
@@ -179,6 +179,8 @@ const statusClass = { Live: 'live', Building: 'building', Idea: 'idea' } as cons
 	.status.live { color: var(--status-live); }
 	.status.building { color: var(--status-building); }
 	.status.idea { color: var(--status-idea); }
+	.status.private,
+	.status.inactive { color: var(--text-muted); }
 
 	/* ---------- Projects ---------- */
 	.projects {

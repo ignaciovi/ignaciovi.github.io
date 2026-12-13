@@ -156,7 +156,7 @@ export const SKILLS = [
 ];
 
 // ---------- Projects ----------
-export type Status = 'Live' | 'Building' | 'Idea';
+export type Status = 'Live' | 'Building' | 'Idea' | 'Private' | 'Inactive';
 export type ProjectArt = 'tube' | 'river' | 'tracker' | 'enricher' | 'genre' | 'geo' | 'newsletter' | 'songbinator' | 'gta' | 'roast';
 
 export const PROJECTS: {
@@ -207,7 +207,7 @@ export const PROJECTS: {
 	},
 	{
 		title: 'London Activities Tracker',
-		status: 'Live',
+		status: 'Private',
 		blurb: 'My own tool for keeping track of fun things to do in London.',
 		art: 'tracker',
 		accent: 'green',
@@ -247,7 +247,7 @@ export const PROJECTS: {
 	// },
 	{
 		title: 'Songbinator',
-		status: 'Live',
+		status: 'Inactive',
 		blurb: 'Give it a few songs and it builds one playlist that mixes in similar artists for each of them. Made for road trips where everyone wants their own music on, so there is no fights.',
 		art: 'songbinator',
 		accent: 'coral',
