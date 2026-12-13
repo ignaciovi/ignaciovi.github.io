@@ -157,7 +157,7 @@ export const SKILLS = [
 
 // ---------- Projects ----------
 export type Status = 'Live' | 'Building' | 'Idea';
-export type ProjectArt = 'tube' | 'river' | 'tracker' | 'enricher' | 'genre' | 'geo' | 'newsletter' | 'songbinator' | 'gta';
+export type ProjectArt = 'tube' | 'river' | 'tracker' | 'enricher' | 'genre' | 'geo' | 'newsletter' | 'songbinator' | 'gta' | 'roast';
 
 export const PROJECTS: {
 	title: string;
@@ -170,6 +170,15 @@ export const PROJECTS: {
 	accent: Accent;
 	tags: string[];
 }[] = [
+	{
+		title: 'Roast your Spotify Wrapped',
+		status: 'Live',
+		blurb: 'Upload a screenshot of your Spotify Wrapped card and an AI roasts your music taste. It was fun testing different models to find the one that is best at "roasting". ',
+		url: 'https://spotify-roast.nachois.me/',
+		art: 'roast',
+		accent: 'purple',
+		tags: ['music', 'humour'],
+	},
 	{
 		title: 'The GTA VI Effect',
 		status: 'Live',
@@ -202,7 +211,7 @@ export const PROJECTS: {
 		blurb: 'My own tool for keeping track of fun things to do in London.',
 		art: 'tracker',
 		accent: 'green',
-		tags: ['AI-built', 'personal tool'],
+		tags: ['personal tool'],
 	},
 	// {
 	// 	title: 'LinkedIn Company Enricher',
